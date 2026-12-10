@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Component files outside `src/routes/` and `src/components/ui/` are named `PascalCase.tsx`; hooks and utilities stay camelCase. Why: the owner's convention, so components are easy to find. Route files keep the lowercase names the router maps to URLs.
+- Never commit real-looking emails, names or addresses in code, copy or test data; use `user@example.com`-style fakes. Why: git history is permanent.
+- Data reads spanning two or more tables go through a database function (RPC), and an existing function is reused before a new one is added. Why: per-table row security silently empties client-side joins, and duplicate functions drift.
+- Sign-in uses only the built-in auth users; no profiles or other user tables until a milestone asks for one. Why: the backend will later move to a project the owner runs.
+- One `onAuthStateChange` listener, in `src/routes/__root.tsx`; public pages read the user with `useAuthUser`, signed-in pages from the `_authenticated` route context. Why: competing listeners thrash the router.
