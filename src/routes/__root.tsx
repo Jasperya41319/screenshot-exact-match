@@ -1,21 +1,15 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-  type ErrorComponentProps,
-} from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { Link, Outlet, ScrollRestoration, useRevalidator, useRouteError } from "react-router";
 
-import appCss from "../styles.css?url";
 import { supabase } from "@/integrations/supabase/client";
 import { AUTH_USER_QUERY_KEY } from "@/hooks/useAuthUser";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-function NotFoundComponent() {
+// The site-wide title, description and fonts live in index.html; each page sets
+// its own title and meta tags with usePageMeta.
+
+export function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -37,11 +31,12 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
+export function ErrorComponent() {
+  const error = useRouteError();
   console.error(error);
-  const router = useRouter();
+  const revalidator = useRevalidator();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportLovableError(error, { boundary: "root_error_component" });
   }, [error]);
 
   return (
@@ -56,8 +51,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
-              router.invalidate();
-              reset();
+              void revalidator.revalidate();
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
@@ -75,62 +69,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const DESCRIPTION =
-  "設定航線與目標價，機票降價就通知你。Set a route and a target price — we email you when the fare drops.";
-
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Flight Price Notifier 機票降價通知" },
-      { name: "description", content: DESCRIPTION },
-      { name: "author", content: "Flight Price Notifier" },
-      { property: "og:title", content: "Flight Price Notifier 機票降價通知" },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap",
-      },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
-});
-
-function RootShell({ children }: { children: ReactNode }) {
-  return (
-    <html lang="zh-Hant">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
+export function RootLayout() {
+  const queryClient = useQueryClient();
+  const { revalidate } = useRevalidator();
 
   // The single auth listener: keeps pages and the header in step with the session.
   useEffect(() => {
@@ -141,15 +82,17 @@ function RootComponent() {
       } else {
         void queryClient.invalidateQueries();
       }
-      void router.invalidate();
+      // Re-runs route loaders, so the signed-in gate sees the new session.
+      void revalidate();
     });
     return () => data.subscription.unsubscribe();
-  }, [queryClient, router]);
+  }, [queryClient, revalidate]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
+      <ScrollRestoration />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-    </QueryClientProvider>
+    </>
   );
 }
