@@ -69,50 +69,50 @@ export function Index() {
       </header>
 
       <main className="flex-1">
-        <section className="bg-aurora">
-          <div className="mx-auto w-full max-w-4xl px-5 pt-20 pb-24 text-center sm:pt-28 sm:pb-32">
+        <section className="flight-hero">
+          <div className="mx-auto w-full max-w-6xl px-5">
             <div className="animate-fade-up">
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-sm text-muted-foreground">
-                <span className="size-2 rounded-full bg-success" aria-hidden="true" />
+              <p className="flight-kicker">
+                <span className="flight-rule" aria-hidden="true" />
                 機票降價通知 · 台北出發
               </p>
-              <h1 className="mt-7 text-5xl leading-[1.05] font-extrabold tracking-tight text-brand-gradient sm:text-7xl">
+              <h1 className="flight-title">
                 Flight Price Notifier
               </h1>
-              <p className="mt-7 text-2xl font-semibold text-balance text-foreground sm:text-3xl">
+              <p className="mt-5 text-lg font-medium text-balance sm:text-xl">
                 設定航線與目標價，機票降價就通知你
               </p>
-              <p className="mx-auto mt-4 max-w-xl text-base text-balance text-muted-foreground sm:text-lg">
+              <p className="mt-2 max-w-sm text-sm text-muted-foreground sm:text-base">
                 Set a route and a target price — we email you when the fare drops.
               </p>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="features-heading" className="mx-auto w-full max-w-6xl px-5 pb-24">
+        <section aria-labelledby="features-heading" className="flight-features mx-auto w-full max-w-6xl px-5 pb-16">
           <Reveal>
             <h2
               id="features-heading"
-              className="text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+              className="text-2xl font-medium tracking-wide text-primary-glow sm:text-3xl"
             >
               不用天天刷票價
             </h2>
-            <p className="mt-3 text-center text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               We watch the fares, so you don't have to.
             </p>
           </Reveal>
 
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-7 grid gap-5 md:grid-cols-3">
             {FEATURES.map((feature, index) => (
               <li key={feature.english}>
                 <Reveal delay={index * 120} className="h-full">
-                  <article className="h-full rounded-2xl border border-border bg-card/70 p-7 transition-colors hover:border-primary/60">
-                    <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent text-primary-glow">
+                  <article className="flight-card h-full rounded-2xl border border-border transition-colors hover:border-primary/60">
+                    <span className="inline-flex items-center justify-center text-primary-glow">
                       <feature.icon className="size-6" />
                     </span>
-                    <h3 className="mt-6 text-xl font-semibold text-foreground">{feature.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-primary-glow">{feature.english}</p>
-                    <p className="mt-4 leading-relaxed text-muted-foreground">{feature.body}</p>
+                    <h3 className="text-lg font-medium text-foreground">{feature.title}</h3>
+                    <p className="text-sm text-primary-glow">{feature.english}</p>
+                    <p className="text-sm leading-7 text-muted-foreground">{feature.body}</p>
                   </article>
                 </Reveal>
               </li>

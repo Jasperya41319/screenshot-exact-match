@@ -29,7 +29,7 @@ export function AppHome() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background bg-aurora">
+    <div className="dashboard-page flex min-h-screen flex-col bg-background">
       <header className="border-b border-border bg-background/70 backdrop-blur-md">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4">
           <Link to="/" className="min-w-0">
@@ -42,13 +42,13 @@ export function AppHome() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-16 sm:py-24">
-        <p className="text-sm font-medium text-primary-glow">Dashboard</p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight break-all text-foreground sm:text-3xl">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-16">
+        <p className="flight-kicker"><span className="flight-rule" aria-hidden="true" />Dashboard</p>
+        <h1 className="mt-4 max-w-lg text-foreground">
           Hi {user.email}
         </h1>
 
-        <div className="mt-8 rounded-2xl border border-border bg-card/80 p-7 sm:p-9">
+        <div className="mt-8 max-w-lg rounded-2xl border border-border p-7 sm:p-9">
           <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent text-primary-glow">
             <Radar className="size-5" />
           </span>

@@ -70,14 +70,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background bg-aurora">
+    <div className="auth-page flex min-h-screen flex-col bg-background">
       <header className="mx-auto w-full max-w-6xl px-5 py-5">
         <Link to="/" className="inline-flex">
           <BrandName />
         </Link>
       </header>
-      <main className="flex flex-1 items-center justify-center px-5 pb-16">
-        <div className="w-full max-w-md rounded-2xl border border-border bg-card/80 p-7 shadow-glow backdrop-blur-sm sm:p-9">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pb-16">
+        <div className="auth-panel w-full max-w-md rounded-2xl border p-7 sm:p-9">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{copy.title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{copy.subtitle}</p>
 
