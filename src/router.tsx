@@ -1,18 +1,36 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { createBrowserRouter, type RouteObject } from "react-router";
 
-export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+import { ErrorComponent, NotFoundComponent, RootLayout } from "./routes/__root";
+import { AppHome } from "./routes/_authenticated/app";
+import {
+  AUTHENTICATED_ROUTE_ID,
+  AuthenticatedLayout,
+  authenticatedLoader,
+} from "./routes/_authenticated/route";
+import { SignInPage } from "./routes/auth";
+import { Index } from "./routes/index";
+import { SignUpPage } from "./routes/signup";
 
-  const router = createRouter({
-    routeTree,
-    context: { queryClient },
-    scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
-    defaultPreloadStaleTime: 0,
-  });
+export const routes: RouteObject[] = [
+  {
+    element: <RootLayout />,
+    errorElement: <ErrorComponent />,
+    children: [
+      { path: "/", element: <Index /> },
+      { path: "/auth", element: <SignInPage /> },
+      { path: "/signup", element: <SignUpPage /> },
+      {
+        // Everything under this layout is for signed-in users.
+        id: AUTHENTICATED_ROUTE_ID,
+        loader: authenticatedLoader,
+        element: <AuthenticatedLayout />,
+        // Render nothing while the browser checks the session, as before.
+        hydrateFallbackElement: null,
+        children: [{ path: "/app", element: <AppHome /> }],
+      },
+      { path: "*", element: <NotFoundComponent /> },
+    ],
+  },
+];
 
-  return router;
-};
+export const router = createBrowserRouter(routes);

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { BrandName } from "@/components/BrandMark";
@@ -37,7 +37,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   // Someone already signed in has no use for this page.
   useEffect(() => {
-    if (user) void navigate({ to: "/app", replace: true });
+    if (user) void navigate("/app", { replace: true });
   }, [user, navigate]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -61,7 +61,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
       }
-      await navigate({ to: "/app", replace: true });
+      await navigate("/app", { replace: true });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "發生錯誤，請再試一次。");
     } finally {

@@ -1,24 +1,23 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router";
 import { LogOut, Radar } from "lucide-react";
 
 import { BrandName } from "@/components/BrandMark";
 import { Button } from "@/components/ui/button";
+import { usePageMeta, type PageMetaTag } from "@/hooks/usePageMeta";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({
-    meta: [
-      { title: "Dashboard — Flight Price Notifier" },
-      { name: "description", content: "你的航線追蹤儀表板。" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: AppHome,
-});
+import { useAuthenticatedUser } from "./route";
 
-function AppHome() {
-  const { user } = Route.useRouteContext();
+const META: PageMetaTag[] = [
+  { title: "Dashboard — Flight Price Notifier" },
+  { name: "description", content: "你的航線追蹤儀表板。" },
+  { name: "robots", content: "noindex" },
+];
+
+export function AppHome() {
+  usePageMeta(META);
+  const user = useAuthenticatedUser();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -26,7 +25,7 @@ function AppHome() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate("/auth", { replace: true });
   }
 
   return (

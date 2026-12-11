@@ -1,21 +1,22 @@
 # Routes
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+The app is a client-side single-page app routed by **React Router**. Each page
+lives in this directory and is registered by hand in the route table in
+`src/router.tsx`; adding a file here does not create a URL by itself.
 
-## Conventions
+## Pages
 
-| File | URL |
-| --- | --- |
-| `index.tsx` | `/` |
-| `about.tsx` | `/about` |
-| `users/index.tsx` | `/users` |
-| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
-| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
-| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
-| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
-| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
+| File                     | URL                                                          |
+| ------------------------ | ------------------------------------------------------------ |
+| `index.tsx`              | `/`                                                          |
+| `auth.tsx`               | `/auth` (sign in)                                            |
+| `signup.tsx`             | `/signup` (sign up)                                          |
+| `_authenticated/app.tsx` | `/app` (signed-in only)                                      |
+| `__root.tsx`             | app shell, not-found and error pages — preserve `<Outlet />` |
 
-`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+`_authenticated/route.tsx` is the layout for signed-in pages: its loader sends
+visitors without a session to `/auth`, and its pages read the user with
+`useAuthenticatedUser()`.
+
+Static hosting must send every path to `index.html` (see `vercel.json`) so a
+reload on `/app`, `/auth` or `/signup` reaches React Router.

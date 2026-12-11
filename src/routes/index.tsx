@@ -1,9 +1,10 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { BellRing, CalendarX2, Radar, type LucideIcon } from "lucide-react";
 
 import { BrandName } from "@/components/BrandMark";
 import { Reveal } from "@/components/Reveal";
 import { useAuthUser } from "@/hooks/useAuthUser";
+import { usePageMeta, type PageMetaTag } from "@/hooks/usePageMeta";
 
 const TITLE = "Flight Price Notifier 機票降價通知";
 const DESCRIPTION =
@@ -11,19 +12,14 @@ const DESCRIPTION =
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
+const META: PageMetaTag[] = [
+  { title: TITLE },
+  { name: "description", content: DESCRIPTION },
+  { property: "og:title", content: TITLE },
+  { property: "og:description", content: DESCRIPTION },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary_large_image" },
+];
 
 const FEATURES: { icon: LucideIcon; title: string; english: string; body: string }[] = [
   {
@@ -49,7 +45,8 @@ const FEATURES: { icon: LucideIcon; title: string; english: string; body: string
 const primaryButton =
   "inline-flex shrink-0 items-center justify-center rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
 
-function Index() {
+export function Index() {
+  usePageMeta(META);
   const user = useAuthUser();
 
   return (
